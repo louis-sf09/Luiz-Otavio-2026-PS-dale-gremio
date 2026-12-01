@@ -199,18 +199,38 @@ public class TelaLivros extends JFrame {
 
     private void carregarLivros() {
 
-        modelo.setRowCount(0);
+        try {
 
-        List<Livro> livros =
-            dao.listarLivros();
+            List<Livro> livros =
+                dao.listarLivros();
 
-        for (Livro livro : livros) {
-            adicionarLinha(livro);
+            modelo.setRowCount(0);
+
+            for (Livro livro : livros) {
+                adicionarLinha(livro);
+            }
+
+            status.setText(
+                "Livros encontrados: " + livros.size()
+            );
+
+        } catch (PersistenciaException e) {
+
+            status.setText(
+                "Erro ao consultar o banco."
+            );
+
+            System.err.println(e.getMessage());
+            e.printStackTrace();
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Não foi possível carregar os livros. " +
+                "Verifique a conexão com o MariaDB.",
+                "Erro de conexão",
+                JOptionPane.ERROR_MESSAGE
+            );
         }
-
-        status.setText(
-            "Livros apresentados: " + livros.size()
-        );
     }
 
     private void adicionarLinha(Livro livro) {
@@ -231,19 +251,29 @@ public class TelaLivros extends JFrame {
         int id;
 
         try {
+
             id = Integer.parseInt(texto);
 
             if (id <= 0) {
-                throw new NumberFormatException();
+                throw new IllegalArgumentException(
+                    "O ID deve ser positivo."
+                );
             }
 
-        } catch (NumberFormatException ex) {
+        } catch (NumberFormatException e) {
 
             JOptionPane.showMessageDialog(
                 this,
-                "Informe um ID inteiro positivo.",
-                "Entrada inválida",
-                JOptionPane.WARNING_MESSAGE
+                "Informe um número inteiro válido."
+            );
+
+            return;
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                e.getMessage()
             );
 
             return;

@@ -4,6 +4,8 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 import javax.imageio.ImageIO;
+import javax.swing.JOptionPane;
+
 import java.awt.image.BufferedImage;
 
 public class ImagemLivro {

@@ -122,9 +122,9 @@ public class LivroDAO {
 
         } catch (SQLException e) {
 
-            System.out.println(
-                "Erro ao listar livros: " +
-                e.getMessage()
+            throw new PersistenciaException(
+                "Não foi possível consultar os livros.",
+                e
             );
         }
 
@@ -175,9 +175,9 @@ public class LivroDAO {
 
         } catch (SQLException e) {
 
-            System.out.println(
-                "Erro ao buscar livro: " +
-                e.getMessage()
+            throw new PersistenciaException(
+                "Não foi possível buscar o livro.",
+                e
             );
         }
 
@@ -228,9 +228,9 @@ public class LivroDAO {
 
         } catch (SQLException e) {
 
-            System.out.println(
-                "Erro ao buscar livros: " +
-                e.getMessage()
+            throw new PersistenciaException(
+                "Não foi possível buscar os livros.",
+                e
             );
         }
 
