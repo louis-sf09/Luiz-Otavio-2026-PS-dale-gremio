@@ -166,6 +166,11 @@ public class TelaLivros extends JFrame {
         controles.add(limpar);
         controles.add(botaoCapa);
 
+        JButton botaoNovo =
+            new JButton("Novo livro");
+
+        controles.add(botaoNovo);
+
         add(controles, BorderLayout.NORTH);
         add(status, BorderLayout.SOUTH);
 
@@ -192,7 +197,9 @@ public class TelaLivros extends JFrame {
         botaoCapa.addActionListener(
             e -> selecionarCapa()
         );
-
+        botaoNovo.addActionListener(
+            e -> novoLivro()
+        );
 
         carregarLivros();
     }
@@ -279,7 +286,28 @@ public class TelaLivros extends JFrame {
             return;
         }
 
-        Livro livro = dao.buscarLivroPorId(id);
+        Livro livro;
+
+        try {
+
+            livro = dao.buscarLivroPorId(id);
+
+        } catch (PersistenciaException e) {
+
+            status.setText(
+                "Erro ao consultar o banco."
+            );
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Não foi possível buscar o livro. " +
+                "Verifique a conexão com o MariaDB.",
+                "Erro de conexão",
+                JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
 
         modelo.setRowCount(0);
 
@@ -321,8 +349,28 @@ public class TelaLivros extends JFrame {
             return;
         }
 
-        List<Livro> livros =
-            dao.buscarLivrosPorTitulo(titulo);
+        List<Livro> livros;
+           
+        try {
+
+            livros = dao.buscarLivrosPorTitulo(titulo);
+
+        } catch (PersistenciaException e) {
+
+            status.setText(
+                "Erro ao consultar o banco."
+            );
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Não foi possível buscar o livro. " +
+                "Verifique a conexão com o MariaDB.",
+                "Erro de conexão",
+                JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
 
         modelo.setRowCount(0);
 
@@ -430,6 +478,13 @@ public class TelaLivros extends JFrame {
                 ex.getMessage()
             );
         }
+    }
+
+    private void novoLivro() {
+
+        new TelaCadastroLivro(this).setVisible(true);
+
+        carregarLivros();
     }
 
     private ImageIcon carregarMiniatura(

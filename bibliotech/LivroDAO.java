@@ -176,7 +176,7 @@ public class LivroDAO {
         } catch (SQLException e) {
 
             throw new PersistenciaException(
-                "Não foi possível buscar o livro.",
+                "Não foi possível consultar os livros.",
                 e
             );
         }
