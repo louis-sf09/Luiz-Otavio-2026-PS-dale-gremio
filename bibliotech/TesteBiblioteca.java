@@ -2,8 +2,8 @@ public class TesteBiblioteca {
     public static void main(String[] args) {
         Biblioteca biblioteca = new Biblioteca();
 
-        biblioteca.cadastrarLivro(new Livro("Dom Casmurro", "Machado de Assis", 1899));
-        biblioteca.cadastrarLivro(new Livro("Capitaes da Areia", "Jorge Amado", 1937));
+        biblioteca.cadastrarLivro(new Livro(1, "Dom Casmurro", "Machado de Assis", 1899));
+        biblioteca.cadastrarLivro(new Livro(2, "Capitaes da Areia", "Jorge Amado", 1937));
         biblioteca.cadastrarLeitor(new Leitor("Pedro Alves", "2026010", 1));
         System.out.println("Cadastra Ana: " + biblioteca.cadastrarLeitor(new Leitor("Ana Lima", "2026011", 2)));
         System.out.println("Mesma matricula de novo: " + biblioteca.cadastrarLeitor(new Leitor("Ana Lima", "2026011", 2)));

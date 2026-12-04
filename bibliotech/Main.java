@@ -10,8 +10,8 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("BiblioTech v0.2 - as classes existem");
 
-        Livro l1 = new Livro("Dom Casmurro", "Machado de Assis", 1899);
-        Livro l2 = new Livro("Capitaes da Areia", "Jorge Amado", 1937);
+        Livro l1 = new Livro(1, "Dom Casmurro", "Machado de Assis", 1899);
+        Livro l2 = new Livro(2, "Capitaes da Areia", "Jorge Amado", 1937);
         Leitor pedro = new Leitor("Pedro Alves", "2026010", 3);
         Bibliotecario marli = new Bibliotecario("Marli Souza", "1998002", "F-0421");
 

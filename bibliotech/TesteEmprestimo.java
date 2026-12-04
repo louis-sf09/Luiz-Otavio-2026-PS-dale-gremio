@@ -1,10 +1,10 @@
 public class TesteEmprestimo {
     public static void main(String[] args) {
         Livro livro = new Livro(
-            "Dom Casmurro", "Machado de Assis", 1899
+            1, "Dom Casmurro", "Machado de Assis", 1899
         );
         Livro outroLivro = new Livro(
-            "Capitaes da Areia", "Jorge Amado", 1937
+            2, "Capitaes da Areia", "Jorge Amado", 1937
         );
 
         Leitor pedro = new Leitor("Pedro Alves", "2026010", 1);
